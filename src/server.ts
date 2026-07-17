@@ -7,7 +7,6 @@ const server = fastify({
   loggerInstance: custtomLogger
 });
 
-// Vamos registrar rotas aqui mais pra frente
 server.get('/health', async (request, reply) => {
   return { 
     status: 'ok', 
