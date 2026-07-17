@@ -1,29 +1,26 @@
 import fastify from 'fastify';
-import { pino } from 'pino';
+import logger from './lib/logger';
+import env from './config/env';
+import healthRoutes from './api/routes/health';
 
-const custtomLogger =  pino({ level: process.env.LOG_LEVEL || 'info' })
 
 const server = fastify({
-  loggerInstance: custtomLogger
+  loggerInstance: logger,
+  disableRequestLogging: process.env.NODE_ENV === 'production',
 });
 
-server.get('/health', async (request, reply) => {
-  return { 
-    status: 'ok', 
-    timestamp: new Date().toISOString(),
-    service: 'evently-analytics' 
-  };
-});
+async function main() {
+  server.register(healthRoutes, { prefix: '/api/v1' });
 
-const start = async () => {
   try {
-    const port = process.env.PORT ? parseInt(process.env.PORT) : 3000;
-    await server.listen({ port, host: '0.0.0.0' });
-    console.log(`🚀 Servidor rodando na porta ${port}`);
+    await server.listen({ 
+      port: Number(env.PORT), 
+      host: '0.0.0.0' 
+    });
   } catch (err) {
-    server.log.error(err);
+    logger.error(err);
     process.exit(1);
   }
-};
+}
 
-start();
+main();
