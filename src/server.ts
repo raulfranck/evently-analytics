@@ -2,6 +2,7 @@ import fastify from 'fastify';
 import logger from './lib/logger';
 import env from './config/env';
 import healthRoutes from './api/routes/health';
+import eventRoutes from './api/routes/events';
 
 
 const server = fastify({
@@ -11,6 +12,7 @@ const server = fastify({
 
 async function main() {
   server.register(healthRoutes, { prefix: '/api/v1' });
+  server.register(eventRoutes, { prefix: '/api/v1' });
 
   try {
     await server.listen({ 
