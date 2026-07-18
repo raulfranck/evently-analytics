@@ -11,7 +11,7 @@ datasource db {
   provider = "postgresql"
 }
 
-model Event {
+model event {
   id          String   @id @default(cuid())
   event_type  String
   user_id     String?
